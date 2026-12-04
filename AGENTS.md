@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Portfolio copy lives in `src/lib/portfolio-data.ts`; sections in `src/components/portfolio/` only render it. Why: one place to update personal details.
+- The site is one page (`src/routes/index.tsx`) with in-page anchors; nav ids come from `navItems`. Why: the scroll-spy nav depends on matching section ids.
+- Dark-only theme: tokens are defined once in `:root` of `src/styles.css`, no `.dark` block. Why: the design has a single dark look.
+- Contact form inserts into `public.contact_messages` from the browser; the table allows INSERT only (no read policy) and its CHECK limits mirror `src/lib/contact-schema.ts`. Why: no sign-in exists, so messages must never be readable from the site.
+- A project link with a `null` URL renders as a non-clickable "coming soon" pill. Why: no broken or invented links.
+- Animate with `motion/react` under the page-level `MotionConfig reducedMotion="user"`; CSS animations rely on the reduced-motion block in `src/styles.css`. Why: reduced-motion support is a requirement.
