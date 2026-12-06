@@ -1,6 +1,5 @@
 import { motion } from "motion/react";
 import { ArrowRight, Braces, Code2, Database, GitBranch, Globe, Mail, MapPin, Terminal } from "lucide-react";
-import profilePhoto from "@/assets/mamatha-profile.jpg.asset.json";
 import { profile } from "@/lib/portfolio-data";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
@@ -115,7 +114,7 @@ export function Hero() {
           <div className="absolute inset-0 rounded-full bg-brand opacity-30 blur-3xl" aria-hidden="true" />
           <div className="relative size-full rounded-full bg-brand p-[3px] shadow-glow">
             <img
-              src={profilePhoto.url}
+              src="/profile.jpg"
               alt="Portrait of Mamatha Gangadharuni"
               width={800}
               height={800}

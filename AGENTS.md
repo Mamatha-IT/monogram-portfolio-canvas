@@ -37,3 +37,4 @@ use the editor.
 - Contact form inserts into `public.contact_messages` from the browser; the table allows INSERT only (no read policy) and its CHECK limits mirror `src/lib/contact-schema.ts`. Why: no sign-in exists, so messages must never be readable from the site.
 - A project link with a `null` URL renders as a non-clickable "coming soon" pill. Why: no broken or invented links.
 - Animate with `motion/react` under the page-level `MotionConfig reducedMotion="user"`; CSS animations rely on the reduced-motion block in `src/styles.css`. Why: reduced-motion support is a requirement.
+- The profile photo is a real file at `public/profile.jpg`, referenced as `/profile.jpg`, not a CDN asset pointer. Why: the site is also deployed outside Lovable (Vercel via GitHub), where Lovable asset URLs do not resolve.
