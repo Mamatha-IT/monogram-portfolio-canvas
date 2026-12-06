@@ -1,5 +1,6 @@
 import { motion } from "motion/react";
 import { ArrowRight, Braces, Code2, Database, GitBranch, Globe, Mail, MapPin, Terminal } from "lucide-react";
+import profilePhoto from "@/assets/mamatha-profile.jpg.asset.json";
 import { profile } from "@/lib/portfolio-data";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 
@@ -113,20 +114,14 @@ export function Hero() {
         >
           <div className="absolute inset-0 rounded-full bg-brand opacity-30 blur-3xl" aria-hidden="true" />
           <div className="relative size-full rounded-full bg-brand p-[3px] shadow-glow">
-            <div
-              role="img"
-              aria-label="Profile picture placeholder for Mamatha Gangadharuni"
-              className="grid size-full place-items-center rounded-full bg-linear-to-br from-card to-surface"
-            >
-              <div className="text-center">
-                <span className="text-gradient font-display text-7xl font-bold sm:text-8xl">
-                  {profile.initials}
-                </span>
-                <p className="mt-2 text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                  Profile photo
-                </p>
-              </div>
-            </div>
+            <img
+              src={profilePhoto.url}
+              alt="Portrait of Mamatha Gangadharuni"
+              width={800}
+              height={800}
+              fetchPriority="high"
+              className="size-full rounded-full bg-card object-cover object-top"
+            />
           </div>
           {floating.map(({ Icon, className, delay }) => (
             <span
